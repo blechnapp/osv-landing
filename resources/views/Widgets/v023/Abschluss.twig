@@ -3,7 +3,7 @@
 {% set text = s.text.mobile | default('') %}
 {% set hatInhalt = text | length > 0 %}
 {% if hatInhalt or isPreview %}
-<div class="widget widget-osvl widget-osvl-abschluss" style="margin:40px 0 0">
+<div class="widget widget-osvl widget-osvl-abschluss" style="box-sizing:border-box;max-width:1300px;margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px;margin-top:40px">
 {% if hatInhalt %}
 <section class="osvl-ab" style="margin:0 auto;max-width:900px;text-align:center;font-size:17px;color:#04305e;line-height:1.6">
   {% if kennzeile | length > 0 %}<span style="display:block;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#b08052;margin:0 0 6px">{{ kennzeile }}</span>{% endif %}

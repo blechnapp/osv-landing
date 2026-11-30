@@ -5,7 +5,7 @@
 {% set anker = s.anker.mobile | default('') %}
 {% set hatInhalt = eintraege | length > 0 %}
 {% if hatInhalt or isPreview %}
-<div class="widget widget-osvl widget-osvl-galerie" style="margin:56px 0 0">
+<div class="widget widget-osvl widget-osvl-galerie" style="box-sizing:border-box;max-width:1300px;margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px;margin-top:56px">
 {% if hatInhalt %}
 <section class="osvl-gal"{% if anker | length > 0 %} id="{{ anker }}"{% endif %} style="background:#f7f4ee;border-radius:14px;padding:clamp(22px,3vw,34px) clamp(14px,2.5vw,30px) 22px">
   {% if titel | length > 0 %}<h2 style="color:#04305e;font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:700">{{ titel }}</h2>{% endif %}

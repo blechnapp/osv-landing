@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.2.3 (30.11.2026)
+- Bausteine auf die Shop-Breite begrenzt (1300 px mittig, 15 px Rand wie .container-max). Vorher liefen sie über die ganze Bildschirmbreite, der Einstieg wurde auf breiten Bildschirmen riesig.
+- Einstieg-Bild niedriger (260 bis 400 px statt 300 bis 480 px).
+
 ## 0.2.2 (30.11.2026)
 - Keine <style>-Blöcke mehr: plentyShop LTS legt die Seite zusätzlich als Vorlage für Vue im Browser ab, Vue warf an den Stil-Blöcken einen JavaScript-Fehler (appendChild). Alle Angaben stehen jetzt als style-Attribut am Element, Handy/Rechner über flex-wrap und clamp() statt Medienabfragen.
 - Abschluss: Leerzeile im Text = neuer Absatz.

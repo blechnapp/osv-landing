@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class GalerieWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v022.Galerie";
+    protected $template = "OSVLanding::Widgets.v023.Galerie";
 
     public function getData()
     {
