@@ -2,7 +2,7 @@
   "name": "OSVLanding",
   "namespace": "OSVLanding",
   "type": "general",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "proprietary",
   "author": "OSV",
   "shortDescription": "Bausteine für Landingpages im ShopBuilder: Einstieg, Text mit Fakten, Galerie, Abschluss.",

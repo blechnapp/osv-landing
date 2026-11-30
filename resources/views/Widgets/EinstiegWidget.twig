@@ -4,7 +4,6 @@
 {% set untertitel = s.untertitel.mobile | default('') %}
 {% set text = s.text.mobile | default('') %}
 {% set buttonText = s.buttonText.mobile | default('') %}
-{% set buttonZiel = s.buttonZiel.mobile | default('') %}
 {% set bild = s.bild.mobile | default('') %}
 {% set bildAlt = s.bildAlt.mobile | default('') %}
 {% set anker = s.anker.mobile | default('') %}
@@ -29,7 +28,8 @@
     {% if kennzeile | length > 0 %}<p class="osvl-kenn">{{ kennzeile }}</p>{% endif %}
     {% if titel | length > 0 %}<h1 class="osvl-h1">{{ titel }}{% if untertitel | length > 0 %}<span class="osvl-unter">{{ untertitel }}</span>{% endif %}</h1>{% endif %}
     {% if text | length > 0 %}<p class="osvl-text">{{ text | nl2br }}</p>{% endif %}
-    {% if buttonText | length > 0 %}<a class="osvl-btn" href="{{ buttonZiel | default('#') }}">{{ buttonText }}</a>{% endif %}
+    {% if buttonText | length > 0 and buttonUrl | length > 0 %}<a class="osvl-btn" href="{{ buttonUrl }}">{{ buttonText }}</a>{% endif %}
+    {% if isPreview and artikelFehlt %}<p class="osvl-text">(Nur im ShopBuilder sichtbar: Artikel für den Button nicht gefunden oder nicht aktiv, Button ausgeblendet.)</p>{% endif %}
   </div>
   {% if bild | length > 0 %}<div class="osvl-hero-b"><img src="{{ bild }}" alt="{{ bildAlt }}" fetchpriority="high"></div>{% endif %}
 </section>
