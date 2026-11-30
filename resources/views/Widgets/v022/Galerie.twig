@@ -1,0 +1,26 @@
+{% set s = widget.settings %}
+{% set titel = s.titel.mobile | default('') %}
+{% set untertitel = s.untertitel.mobile | default('') %}
+{% set eintraege = s.eintraege.mobile | default([]) %}
+{% set anker = s.anker.mobile | default('') %}
+{% set hatInhalt = eintraege | length > 0 %}
+{% if hatInhalt or isPreview %}
+<div class="widget widget-osvl widget-osvl-galerie" style="margin:56px 0 0">
+{% if hatInhalt %}
+<section class="osvl-gal"{% if anker | length > 0 %} id="{{ anker }}"{% endif %} style="background:#f7f4ee;border-radius:14px;padding:clamp(22px,3vw,34px) clamp(14px,2.5vw,30px) 22px">
+  {% if titel | length > 0 %}<h2 style="color:#04305e;font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:700">{{ titel }}</h2>{% endif %}
+  {% if untertitel | length > 0 %}<p style="font-size:16px;color:#6b6b6b;margin:-6px 0 22px">{{ untertitel }}</p>{% endif %}
+  <div class="osvl-gal-reihe" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 8px">
+    {% for e in eintraege %}
+    <figure class="osvl-gal-k" style="flex:1 0 130px;margin:0;text-align:center;scroll-snap-align:start">
+      <div style="background:#fff;border-radius:10px;border:1px solid #e6e1d6;aspect-ratio:1/1.15;display:flex;align-items:center;justify-content:center;overflow:hidden">{% if e.bild | length > 0 %}<img src="{{ e.bild }}" alt="{{ e.titel }} {{ e.untertitel }}" loading="lazy" width="450" height="450" style="width:100%;height:auto;display:block">{% endif %}</div>
+      <figcaption style="margin-top:8px;line-height:1.25">{% if e.titel | length > 0 %}<span style="display:block;font-size:20px;font-weight:700;color:#04305e">{{ e.titel }}</span>{% endif %}{% if e.untertitel | length > 0 %}<span style="display:block;font-size:15px;color:#b08052">{{ e.untertitel }}</span>{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<div class="osvl-leer" style="padding:24px;border:2px dashed #c9c2b4;border-radius:8px;color:#8a8170;text-align:center">OSV Landing: Galerie – Einträge in den Einstellungen anlegen</div>
+{% endif %}
+</div>
+{% endif %}
