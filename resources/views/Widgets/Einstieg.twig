@@ -7,6 +7,9 @@
 {% set bild = s.bild.mobile | default('') %}
 {% set bildAlt = s.bildAlt.mobile | default('') %}
 {% set anker = s.anker.mobile | default('') %}
+{% set hatInhalt = titel | length > 0 or bild | length > 0 %}
+{% if hatInhalt or isPreview %}
+<div class="widget widget-osvl widget-osvl-einstieg">
 <style>
 .osvl-hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;background:#0c2a5e;border-radius:14px;overflow:hidden;color:#fff;margin:16px 0 0}
 .osvl-hero-t{padding:48px 52px;align-self:center}
@@ -22,7 +25,7 @@
 @media (max-width:991.98px){.osvl-hero{grid-template-columns:1fr}.osvl-hero-b{min-height:0;aspect-ratio:4/3;order:-1}.osvl-hero-t{padding:28px 24px 32px}}
 @media (max-width:575.98px){.osvl-hero .osvl-h1{font-size:34px}.osvl-hero .osvl-unter{font-size:26px}.osvl-hero-b{aspect-ratio:1/1}}
 </style>
-{% if titel | length > 0 or bild | length > 0 %}
+{% if hatInhalt %}
 <section class="osvl-hero"{% if anker | length > 0 %} id="{{ anker }}"{% endif %}>
   <div class="osvl-hero-t">
     {% if kennzeile | length > 0 %}<p class="osvl-kenn">{{ kennzeile }}</p>{% endif %}
@@ -33,6 +36,8 @@
   </div>
   {% if bild | length > 0 %}<div class="osvl-hero-b"><img src="{{ bild }}" alt="{{ bildAlt }}" fetchpriority="high"></div>{% endif %}
 </section>
-{% elseif isPreview %}
+{% else %}
 <div class="osvl-leer">OSV Landing: Einstieg – Überschrift und Bild in den Einstellungen eintragen</div>
+{% endif %}
+</div>
 {% endif %}

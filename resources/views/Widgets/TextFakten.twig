@@ -3,6 +3,9 @@
 {% set text = s.text.mobile | default('') %}
 {% set fakten = s.fakten.mobile | default([]) %}
 {% set anker = s.anker.mobile | default('') %}
+{% set hatInhalt = titel | length > 0 or text | length > 0 or fakten | length > 0 %}
+{% if hatInhalt or isPreview %}
+<div class="widget widget-osvl widget-osvl-textfakten">
 <style>
 .osvl-tf{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:48px 0 0;align-items:start}
 .osvl-tf.osvl-ohne{grid-template-columns:1fr}
@@ -14,7 +17,7 @@
 .osvl-leer{padding:24px;border:2px dashed #c9c2b4;border-radius:8px;color:#8a8170;text-align:center}
 @media (max-width:991.98px){.osvl-tf{grid-template-columns:1fr;gap:20px}}
 </style>
-{% if titel | length > 0 or text | length > 0 or fakten | length > 0 %}
+{% if hatInhalt %}
 <section class="osvl-tf{% if fakten | length == 0 %} osvl-ohne{% endif %}"{% if anker | length > 0 %} id="{{ anker }}"{% endif %}>
   <div>
     {% if titel | length > 0 %}<h2 class="osvl-h2">{{ titel }}</h2>{% endif %}
@@ -26,6 +29,8 @@
   </dl>
   {% endif %}
 </section>
-{% elseif isPreview %}
+{% else %}
 <div class="osvl-leer">OSV Landing: Text mit Fakten – Überschrift, Text und Fakten in den Einstellungen eintragen</div>
+{% endif %}
+</div>
 {% endif %}

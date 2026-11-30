@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class AbschlussWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.AbschlussWidget";
+    protected $template = "OSVLanding::Widgets.Abschluss";
 
     public function getData()
     {

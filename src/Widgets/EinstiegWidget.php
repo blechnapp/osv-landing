@@ -15,7 +15,7 @@ use Plenty\Plugin\CachingRepository;
 
 class EinstiegWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.EinstiegWidget";
+    protected $template = "OSVLanding::Widgets.Einstieg";
 
     const CACHE_MINUTEN = 10;
 
