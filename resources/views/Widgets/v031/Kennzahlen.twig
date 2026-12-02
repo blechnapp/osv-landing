@@ -1,6 +1,6 @@
 {% set s = widget.settings %}
 {% set kennzeile = s.kennzeile.mobile | default('') %}
-{% set kacheln = s.kacheln.mobile | default([]) %}
+{% set kacheln = [] %}{% for k in s.kacheln.mobile | default([]) %}{% if (k.wert | default('') | trim | length > 0) or (k.text | default('') | trim | length > 0) %}{% set kacheln = kacheln | merge([k]) %}{% endif %}{% endfor %}
 {% set anker = s.anker.mobile | default('') %}
 {% set hatInhalt = kacheln | length > 0 %}
 {% if hatInhalt or isPreview %}

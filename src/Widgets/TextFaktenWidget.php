@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class TextFaktenWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v030.TextFakten";
+    protected $template = "OSVLanding::Widgets.v031.TextFakten";
 
     public function getData()
     {

@@ -11,7 +11,7 @@ use OSVLanding\Helper\ArtikelAdresse;
 
 class VorschauWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v030.Vorschau";
+    protected $template = "OSVLanding::Widgets.v031.Vorschau";
 
     public function getData()
     {

@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class KennzahlenWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v030.Kennzahlen";
+    protected $template = "OSVLanding::Widgets.v031.Kennzahlen";
 
     public function getData()
     {

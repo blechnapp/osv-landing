@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class ZeitleisteWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v030.Zeitleiste";
+    protected $template = "OSVLanding::Widgets.v031.Zeitleiste";
 
     public function getData()
     {

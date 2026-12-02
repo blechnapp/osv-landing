@@ -11,7 +11,7 @@ use OSVLanding\Helper\ArtikelAdresse;
 
 class ArtikelkartenWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v030.Artikelkarten";
+    protected $template = "OSVLanding::Widgets.v031.Artikelkarten";
 
     public function getData()
     {

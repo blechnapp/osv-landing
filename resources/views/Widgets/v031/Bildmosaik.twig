@@ -1,7 +1,7 @@
 {% set s = widget.settings %}
 {% set titel = s.titel.mobile | default('') %}
 {% set untertitel = s.untertitel.mobile | default('') %}
-{% set bilder = s.bilder.mobile | default([]) %}
+{% set bilder = [] %}{% for b in s.bilder.mobile | default([]) %}{% if b.bild | default('') | trim | length > 0 %}{% set bilder = bilder | merge([b]) %}{% endif %}{% endfor %}
 {% set anker = s.anker.mobile | default('') %}
 {% set hatInhalt = bilder | length > 0 %}
 {% if hatInhalt or isPreview %}

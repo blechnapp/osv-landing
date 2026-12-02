@@ -11,7 +11,7 @@ use OSVLanding\Helper\ArtikelAdresse;
 
 class EinstiegWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v030.Einstieg";
+    protected $template = "OSVLanding::Widgets.v031.Einstieg";
 
     public function getData()
     {

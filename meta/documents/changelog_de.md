@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.3.1 (02.12.2026)
+- Leere Listeneinträge werden nicht angezeigt. Der ShopBuilder lässt den letzten Eintrag einer Liste nicht löschen; ein leerer Fakt erzeugte bei Text mit Fakten eine leere Box. Gilt für Fakten, Kennzahlen, Zeitleiste, Galerie, Bildmosaik und Artikelkarten.
+- Vorlagen nach Widgets/v031/ verschoben (Twig-Zwischenspeicher).
+
 ## 0.3.0 (02.12.2026)
 - Neue Bausteine für die Jahres-Trabi-Seite, für andere Landingpages genauso nutzbar:
   - Kennzahlen: Kacheln mit großem Wert und Text darunter.

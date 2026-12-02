@@ -1,7 +1,7 @@
 {% set s = widget.settings %}
 {% set titel = s.titel.mobile | default('') %}
 {% set untertitel = s.untertitel.mobile | default('') %}
-{% set eintraege = s.eintraege.mobile | default([]) %}
+{% set eintraege = [] %}{% for e in s.eintraege.mobile | default([]) %}{% if (e.bild | default('') | trim | length > 0) or (e.titel | default('') | trim | length > 0) %}{% set eintraege = eintraege | merge([e]) %}{% endif %}{% endfor %}
 {% set anker = s.anker.mobile | default('') %}
 {% set raster = s.raster.mobile | default(false) %}
 {% set hatInhalt = eintraege | length > 0 %}

@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class BildmosaikWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v030.Bildmosaik";
+    protected $template = "OSVLanding::Widgets.v031.Bildmosaik";
 
     public function getData()
     {
