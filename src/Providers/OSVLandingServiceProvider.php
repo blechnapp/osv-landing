@@ -8,6 +8,11 @@ use OSVLanding\Widgets\EinstiegWidget;
 use OSVLanding\Widgets\TextFaktenWidget;
 use OSVLanding\Widgets\GalerieWidget;
 use OSVLanding\Widgets\AbschlussWidget;
+use OSVLanding\Widgets\KennzahlenWidget;
+use OSVLanding\Widgets\ZeitleisteWidget;
+use OSVLanding\Widgets\BildmosaikWidget;
+use OSVLanding\Widgets\VorschauWidget;
+use OSVLanding\Widgets\ArtikelkartenWidget;
 
 class OSVLandingServiceProvider extends ServiceProvider
 {
@@ -24,5 +29,10 @@ class OSVLandingServiceProvider extends ServiceProvider
         $widgetRepository->registerWidget(TextFaktenWidget::class);
         $widgetRepository->registerWidget(GalerieWidget::class);
         $widgetRepository->registerWidget(AbschlussWidget::class);
+        $widgetRepository->registerWidget(KennzahlenWidget::class);
+        $widgetRepository->registerWidget(ZeitleisteWidget::class);
+        $widgetRepository->registerWidget(BildmosaikWidget::class);
+        $widgetRepository->registerWidget(VorschauWidget::class);
+        $widgetRepository->registerWidget(ArtikelkartenWidget::class);
     }
 }

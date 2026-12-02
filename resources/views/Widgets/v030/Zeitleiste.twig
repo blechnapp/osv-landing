@@ -1,0 +1,21 @@
+{% set s = widget.settings %}
+{% set titel = s.titel.mobile | default('') %}
+{% set untertitel = s.untertitel.mobile | default('') %}
+{% set stationen = s.stationen.mobile | default([]) %}
+{% set anker = s.anker.mobile | default('') %}
+{% set hatInhalt = stationen | length > 0 %}
+{% if hatInhalt or isPreview %}
+<div class="widget widget-osvl widget-osvl-zeitleiste" style="box-sizing:border-box;max-width:1300px;margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px;margin-top:52px">
+{% if hatInhalt %}
+<section class="osvl-zl"{% if anker | length > 0 %} id="{{ anker }}"{% endif %}>
+  {% if titel | length > 0 %}<h2 style="color:#04305e;font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:700">{{ titel }}</h2>{% endif %}
+  {% if untertitel | length > 0 %}<p style="font-size:16px;color:#6b6b6b;margin:-6px 0 22px">{{ untertitel }}</p>{% endif %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+    {% for st in stationen %}<div style="background:#fff;border:1px solid #e6e1d6;border-top:4px solid #b08052;border-radius:8px;padding:16px;font-size:16px;line-height:1.5;color:#04305e">{% if st.marke | length > 0 %}<b style="display:block;font-size:24px;line-height:1.2;color:#b08052;margin:0 0 6px">{{ st.marke }}</b>{% endif %}{{ st.text | nl2br }}</div>{% endfor %}
+  </div>
+</section>
+{% else %}
+<div class="osvl-leer" style="padding:24px;border:2px dashed #c9c2b4;border-radius:8px;color:#8a8170;text-align:center">OSV Landing: Zeitleiste – Stationen in den Einstellungen anlegen</div>
+{% endif %}
+</div>
+{% endif %}

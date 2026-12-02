@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class TextFaktenWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v023.TextFakten";
+    protected $template = "OSVLanding::Widgets.v030.TextFakten";
 
     public function getData()
     {
@@ -37,6 +37,10 @@ class TextFaktenWidget extends BaseWidget
             ->withName("Fakt");
         $fakten->children->createText("bezeichnung")->withDefaultValue("")->withName("Bezeichnung");
         $fakten->children->createText("wert")->withDefaultValue("")->withName("Wert");
+
+        $settings->createText("bild")->withDefaultValue("")->withName("Bild neben dem Text: Adresse (https://…, optional)");
+        $settings->createText("bildAlt")->withDefaultValue("")->withName("Bild: Alternativtext");
+        $settings->createText("bildAusschnitt")->withDefaultValue("")->withName("Bild: Ausschnitt (z. B. 50% 35%, leer = Mitte)");
 
         $settings->createText("anker")->withDefaultValue("")->withName("Anker dieses Bausteins (ohne #, optional)");
 

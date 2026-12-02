@@ -10,7 +10,7 @@ use Ceres\Widgets\Helper\WidgetTypes;
 
 class GalerieWidget extends BaseWidget
 {
-    protected $template = "OSVLanding::Widgets.v023.Galerie";
+    protected $template = "OSVLanding::Widgets.v030.Galerie";
 
     public function getData()
     {
@@ -31,6 +31,7 @@ class GalerieWidget extends BaseWidget
 
         $settings->createText("titel")->withDefaultValue("")->withName("Überschrift");
         $settings->createText("untertitel")->withDefaultValue("")->withName("Unterzeile");
+        $settings->createCheckbox("raster")->withDefaultValue(false)->withName("Alle Bilder im Raster zeigen (sonst eine Reihe zum Wischen)");
 
         $eintraege = $settings->createVerticalContainer("eintraege")
             ->withList(1)
@@ -38,6 +39,7 @@ class GalerieWidget extends BaseWidget
         $eintraege->children->createText("bild")->withDefaultValue("")->withName("Bild: Adresse (https://…)");
         $eintraege->children->createText("titel")->withDefaultValue("")->withName("Titel (groß)");
         $eintraege->children->createText("untertitel")->withDefaultValue("")->withName("Unterzeile");
+        $eintraege->children->createText("markierung")->withDefaultValue("")->withName("Markierung oben links (optional, z. B. Neu)");
 
         $settings->createText("anker")->withDefaultValue("")->withName("Anker dieses Bausteins (ohne #, optional)");
 

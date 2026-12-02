@@ -1,0 +1,19 @@
+{% set s = widget.settings %}
+{% set kennzeile = s.kennzeile.mobile | default('') %}
+{% set kacheln = s.kacheln.mobile | default([]) %}
+{% set anker = s.anker.mobile | default('') %}
+{% set hatInhalt = kacheln | length > 0 %}
+{% if hatInhalt or isPreview %}
+<div class="widget widget-osvl widget-osvl-kennzahlen" style="box-sizing:border-box;max-width:1300px;margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px;margin-top:30px">
+{% if hatInhalt %}
+<section class="osvl-kz"{% if anker | length > 0 %} id="{{ anker }}"{% endif %}>
+  {% if kennzeile | length > 0 %}<p style="font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#b08052;margin:0 0 12px">{{ kennzeile }}</p>{% endif %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,calc(50% - 8px)),1fr));gap:16px">
+    {% for k in kacheln %}<div style="background:#f7f4ee;border:1px solid #e6e1d6;border-radius:10px;padding:18px 12px;text-align:center;color:#04305e"><b style="display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.1;color:#b08052;margin:0 0 4px">{{ k.wert }}</b><span style="font-size:16px;line-height:1.35">{{ k.text }}</span></div>{% endfor %}
+  </div>
+</section>
+{% else %}
+<div class="osvl-leer" style="padding:24px;border:2px dashed #c9c2b4;border-radius:8px;color:#8a8170;text-align:center">OSV Landing: Kennzahlen – Kacheln in den Einstellungen anlegen</div>
+{% endif %}
+</div>
+{% endif %}
